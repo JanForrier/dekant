@@ -1,0 +1,124 @@
+backend:
+  name: github
+  repo: JanForrier/dekant
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+
+output:
+  omit_empty_optional_fields: true
+
+locale: nl
+
+collections:
+  - name: events
+    label: Evenementen
+    label_singular: Evenement
+    folder: src/content/events
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}"
+    summary: "{{date}} — {{venue_name}}, {{venue_city}}"
+    sortable_fields:
+      fields: [date, venue_city]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - name: date
+        label: Datum
+        widget: datetime
+        time_format: false
+        date_format: DD/MM/YYYY
+      - name: doors
+        label: Doors vanaf
+        widget: string
+        hint: "Bijv. 20:00"
+      - name: image
+        label: Afbeelding
+        widget: image
+      - name: venue_name
+        label: Locatie (naam)
+        widget: string
+      - name: venue_city
+        label: Stad
+        widget: string
+      - name: venue_address
+        label: Adres
+        widget: string
+        required: false
+      - name: admission_type
+        label: Toegang
+        widget: select
+        options:
+          - { label: "Pay what you can", value: pwyc }
+          - { label: "Vaste prijs", value: fixed }
+          - { label: "Gratis", value: free }
+      - name: price
+        label: Prijs
+        widget: string
+        required: false
+        hint: "Alleen bij vaste prijs, bijv. €12"
+      - name: bands
+        label: Bands
+        widget: relation
+        collection: bands
+        multiple: true
+        value_field: "{{slug}}"
+        search_fields: [name, country]
+        display_fields: ["{{name}} ({{country}})"]
+        required: false
+      - name: body
+        label: Extra info
+        widget: markdown
+        required: false
+
+  - name: bands
+    label: Bands
+    label_singular: Band
+    folder: src/content/bands
+    create: true
+    slug: "{{slug}}"
+    summary: "{{name}} ({{country}})"
+    fields:
+      - name: name
+        label: Naam
+        widget: string
+      - name: country
+        label: Land
+        widget: string
+        hint: "Bijv. BE, NL, FR"
+      - name: image
+        label: Afbeelding
+        widget: image
+      - name: bandcamp_url
+        label: Bandcamp URL
+        widget: string
+        required: false
+        hint: "Plak de album- of track-URL. De site bouwt daar automatisch een embed van."
+      - name: links
+        label: Links
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: URL, widget: string }
+      - name: body
+        label: Tekst
+        widget: markdown
+
+  - name: pages
+    label: Pagina's
+    files:
+      - name: over
+        label: Over
+        file: src/content/pages/over.md
+        fields:
+          - { name: title, label: Titel, widget: string }
+          - { name: body, label: Inhoud, widget: markdown }
+      - name: contact
+        label: Contact
+        file: src/content/pages/contact.md
+        fields:
+          - { name: title, label: Titel, widget: string }
+          - { name: body, label: Inhoud, widget: markdown }

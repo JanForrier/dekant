@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBandcampEmbed } from '../../lib/bandcamp';
+import { withBase } from '../../lib/events';
+
+export async function getStaticPaths() {
+	const bands = await getCollection('bands');
+	return bands.map((band) => ({
+		params: { slug: band.id },
+		props: { band },
+	}));
+}
+
+const { band } = Astro.props;
+const { Content } = await render(band);
+const imageSrc = band.data.image.startsWith('http')
+	? band.data.image
+	: withBase(band.data.image.replace(/^\//, ''));
+const bandcampEmbed = band.data.bandcamp_url
+	? await getBandcampEmbed(band.data.bandcamp_url)
+	: null;
+---
+
+<BaseLayout title={band.data.name} description={`${band.data.name} (${band.data.country}) op DEKANT.`}>
+	<article class="site-shell">
+		<header class="detail-hero">
+			<div class="detail-hero__image">
+				<img src={imageSrc} alt={band.data.name} />
+			</div>
+			<div>
+				<p class="pill">{band.data.country}</p>
+				<h1 class="detail-hero__title">{band.data.name}</h1>
+
+				{
+					band.data.links && band.data.links.length > 0 && (
+						<div class="band-links">
+							{band.data.links.map((link) => (
+								<a href={link.url} target="_blank" rel="noreferrer">
+									{link.label}
+								</a>
+							))}
+							{band.data.bandcamp_url && (
+								<a href={band.data.bandcamp_url} target="_blank" rel="noreferrer">
+									Bandcamp
+								</a>
+							)}
+						</div>
+					)
+				}
+			</div>
+		</header>
+
+		{
+			bandcampEmbed ? (
+				<div class="bandcamp-embed" set:html={bandcampEmbed} />
+			) : (
+				band.data.bandcamp_url && (
+					<p class="prose">
+						<a href={band.data.bandcamp_url} target="_blank" rel="noreferrer">
+							Beluister op Bandcamp
+						</a>
+					</p>
+				)
+			)
+		}
+
+		<section class="section prose">
+			<Content />
+		</section>
+	</article>
+</BaseLayout>

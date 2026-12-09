@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Band placeholder">
+  <rect width="800" height="800" fill="#141414"/>
+  <circle cx="400" cy="360" r="160" fill="#222" stroke="#ff4d1a" stroke-width="6"/>
+  <text x="400" y="620" text-anchor="middle" fill="#f4f0e8" font-family="Arial, sans-serif" font-size="42">BAND</text>
+</svg>

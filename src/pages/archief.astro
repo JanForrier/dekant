@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+import { getPastEvents } from '../lib/events';
+
+const past = await getPastEvents();
+---
+
+<BaseLayout title="Archief" description="Voorbije DEKANT-avonden.">
+	<section class="section site-shell">
+		<div class="section__head">
+			<h1>Archief</h1>
+		</div>
+
+		{
+			past.length === 0 ? (
+				<p class="empty-state">Nog geen voorbije evenementen in het archief.</p>
+			) : (
+				<div class="event-grid">
+					{past.map((event) => (
+						<EventCard event={event} />
+					))}
+				</div>
+			)
+		}
+	</section>
+</BaseLayout>

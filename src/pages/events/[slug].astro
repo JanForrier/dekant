@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatAdmission } from '../../lib/admission';
+import { formatEventDate } from '../../lib/dates';
+import { resolveBands, withBase } from '../../lib/events';
+
+export async function getStaticPaths() {
+	const events = await getCollection('events');
+	return events.map((event) => ({
+		params: { slug: event.id },
+		props: { event },
+	}));
+}
+
+const { event } = Astro.props;
+const { Content } = await render(event);
+const bands = await resolveBands(event.data.bands);
+const imageSrc = event.data.image.startsWith('http')
+	? event.data.image
+	: withBase(event.data.image.replace(/^\//, ''));
+const dateLabel = formatEventDate(event.data.date);
+---
+
+<BaseLayout title={dateLabel} description={`DEKANT op ${dateLabel} in ${event.data.venue_name}, ${event.data.venue_city}.`}>
+	<article class="site-shell">
+		<header class="detail-hero">
+			<div class="detail-hero__image">
+				<img src={imageSrc} alt="" />
+			</div>
+			<div>
+				<p class="pill pill--accent">{formatAdmission(event.data.admission_type, event.data.price)}</p>
+				<h1 class="detail-hero__title">{dateLabel}</h1>
+				<ul class="meta-list">
+					<li>
+						<span>Doors</span>
+						<strong>{event.data.doors}</strong>
+					</li>
+					<li>
+						<span>Locatie</span>
+						<strong>
+							{event.data.venue_name}, {event.data.venue_city}
+							{event.data.venue_address && <br />}
+							{event.data.venue_address}
+						</strong>
+					</li>
+					<li>
+						<span>Toegang</span>
+						<strong>{formatAdmission(event.data.admission_type, event.data.price)}</strong>
+					</li>
+				</ul>
+			</div>
+		</header>
+
+		{
+			bands.length > 0 && (
+				<section class="section">
+					<div class="section__head">
+						<h2>Line-up</h2>
+					</div>
+					<div class="lineup">
+						{bands.map((band) => {
+							const bandImage = band.data.image.startsWith('http')
+								? band.data.image
+								: withBase(band.data.image.replace(/^\//, ''));
+							return (
+								<a class="lineup-item" href={withBase(`bands/${band.id}/`)}>
+									<img src={bandImage} alt="" />
+									<div>
+										<strong>{band.data.name}</strong>
+										<br />
+										<small>{band.data.country}</small>
+									</div>
+								</a>
+							);
+						})}
+					</div>
+				</section>
+			)
+		}
+
+		<section class="section prose">
+			<Content />
+		</section>
+	</article>
+</BaseLayout>
