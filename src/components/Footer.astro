@@ -1,13 +1,14 @@
 ---
+import { withBase } from '../lib/paths';
+
 const year = new Date().getFullYear();
-const base = import.meta.env.BASE_URL;
 ---
 
 <footer class="site-footer">
 	<div class="site-shell site-footer__inner">
 		<p>© {year} DEKANT</p>
 		<p>
-			<a href={`${base}admin/`} data-astro-reload>Content bewerken</a>
+			<a href={withBase('admin/')} data-astro-reload>Content bewerken</a>
 		</p>
 	</div>
 </footer>
