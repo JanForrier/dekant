@@ -1,7 +1,8 @@
 ---
-name: Night Signal
-country: NL
-image: /uploads/placeholder-band.svg
+name: Goldscammer
+country: BE
+image: /uploads/goldscammer.jpg
+bandcamp_url: https://goldscammer.bandcamp.com/
 links:
   - label: Bandcamp
     url: https://bandcamp.com
