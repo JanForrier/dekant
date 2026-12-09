@@ -2,6 +2,9 @@ backend:
   name: github
   repo: JanForrier/dekant
   branch: main
+  # GitHub Pages heeft geen Netlify-OAuth. Zonder eigen OAuth-proxy
+  # (Cloudflare Worker) werkt alleen token-login. Zie README.
+  auth_methods: [token]
 
 media_folder: public/uploads
 public_folder: /uploads

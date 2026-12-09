@@ -15,10 +15,18 @@ CMS lokaal: http://localhost:4321/admin/index.html
 
 ## Content bewerken
 
-1. Open `/admin/` op de live site.
-2. Log in met een GitHub-account dat **write** heeft op deze repo.
-3. Eerste login: gebruik **Sign in with token** (fine-grained PAT met Contents: Read and write op `JanForrier/dekant`).
-4. Bewerk evenementen, bands of de pagina’s Over/Contact.
+Open: https://janforrier.github.io/dekant/admin/
+
+**Belangrijk:** op GitHub Pages werkt de knop “Sign In with GitHub” niet out-of-the-box (die verwacht Netlify of een eigen OAuth-proxy). Gebruik daarom **Sign In Using Access Token**:
+
+1. Zorg dat je GitHub-account **Write** heeft op `JanForrier/dekant`.
+2. Klik in de CMS op **Sign In Using Access Token**.
+3. Volg de link in de popup om een **fine-grained PAT** te maken:
+   - Repository access: alleen `JanForrier/dekant`
+   - Permissions: **Contents → Read and write** (en eventueel Pull requests → Read and write)
+4. Plak de token in de CMS. Die blijft lokaal in de browser bewaard.
+
+Wil je later wél één-klik “Sign In with GitHub”, dan zetten we een gratis Cloudflare Worker (`sveltia-cms-auth`) + GitHub App op.
 
 ### Evenementen
 
