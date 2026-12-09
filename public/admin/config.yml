@@ -31,8 +31,8 @@ collections:
       - name: date
         label: Datum
         widget: datetime
-        time_format: false
-        date_format: DD/MM/YYYY
+        type: date
+        # Opslaan als YYYY-MM-DD (ISO). Geen date_format: dat werd letterlijk opgeslagen.
       - name: doors
         label: Doors vanaf
         widget: string

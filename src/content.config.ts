@@ -19,10 +19,21 @@ const bands = defineCollection({
 	}),
 });
 
+const dateSchema = z.preprocess((value) => {
+	if (typeof value === 'string') {
+		const european = value.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+		if (european) {
+			const [, day, month, year] = european;
+			return `${year}-${month}-${day}`;
+		}
+	}
+	return value;
+}, z.coerce.date());
+
 const events = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
 	schema: z.object({
-		date: z.coerce.date(),
+		date: dateSchema,
 		doors: z.string(),
 		image: z.string(),
 		venue_name: z.string(),
